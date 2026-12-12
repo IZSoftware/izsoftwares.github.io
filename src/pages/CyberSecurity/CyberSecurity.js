@@ -6,22 +6,22 @@ import { Box, Container, Grid } from '@mui/material';
 
 // Import sub-components
 import HeroSection from '../../components/Cybersecurity/HeroSection';
-import ServicesSection from '../../components/Cybersecurity/ServicesSection';
+import ServicesExplorer from '../../components/Cybersecurity/ServicesExplorer';
 import ITComponentsWeSecure from '../../components/Cybersecurity/ITComponentsWeSecure';
 import CyberThreatsSection from '../../components/Cybersecurity/CyberThreatsSection';
 import ContactForm from "../../components/Main/MainContactUs/ContactUsHome";
 import Share from "../../components/share/Share";
 
 export default function Cybersecurity() {
-  const { hero, services } = cybersecurityData;
+  const { hero } = cybersecurityData;
 
   return (
     <>
       {/* Hero Section */}
       <HeroSection hero={hero} />
 
-      {/* Services Section */}
-      <ServicesSection services={services} />
+      {/* Services Section (new standalone component, the old ServicesSection is untouched) */}
+      <ServicesExplorer />
 
       {/* IT Components */}
       <ITComponentsWeSecure />
