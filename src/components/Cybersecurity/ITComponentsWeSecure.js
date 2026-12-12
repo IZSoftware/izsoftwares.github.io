@@ -138,17 +138,7 @@ export default function ITComponentsWeSecure() {
               mb: { xs: 4, md: 5 },
             }}
           >
-            IT Components{' '}
-            <Box
-              component="span"
-              sx={{
-                color: '#0077C8',
-                font: 'inherit',
-                letterSpacing: 'inherit',
-              }}
-            >
-              We Secure
-            </Box>
+            IT Components We Secure
           </Typography>
 
           {/* Components grid */}

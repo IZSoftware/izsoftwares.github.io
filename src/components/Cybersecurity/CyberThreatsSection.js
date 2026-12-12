@@ -1,4 +1,3 @@
-
 import React from 'react';
 import { Box, Container, Typography } from '@mui/material';
 
@@ -67,25 +66,27 @@ const threats = [
   },
 ];
 
-const totalThreats = threats.reduce(
-  (total, threat) => total + threat.items.length,
-  0
-);
-
+/*
+  Typography scale (same values as the Services and IT Components sections):
+  - Section title: clamp(1.85rem, 1.15rem + 2vw, 2.75rem), 800, -0.035em, #002D5C
+  - Card title:    0.95rem / 1rem / 1.05rem, 800, -0.02em, #002D5C
+  - List text:     0.95rem
+  - Small labels:  0.75rem
+*/
 export default function CyberThreatsSection() {
   return (
     <Box
       component="section"
       aria-labelledby="cyber-threats-title"
       sx={{
-        py: { xs: 6, md: 8 },
+        py: { xs: 7, md: 10 },
         backgroundColor: '#F3F6FA',
       }}
     >
       <Container
         maxWidth={false}
         sx={{
-          px: { xs: 2.5, sm: 4, md: 0 },
+          px: { xs: 3, sm: 4, md: 0 },
         }}
       >
         <Box
@@ -94,102 +95,23 @@ export default function CyberThreatsSection() {
             mx: 'auto',
           }}
         >
-          {/* Section heading and summary */}
-          <Box
+          {/* Main heading */}
+          <Typography
+            component="h2"
+            id="cyber-threats-title"
             sx={{
-              display: 'flex',
-              flexDirection: { xs: 'column', sm: 'row' },
-              justifyContent: 'space-between',
-              alignItems: { xs: 'flex-start', sm: 'flex-end' },
-              gap: 2.5,
-              mb: { xs: 3, md: 4 },
+              fontWeight: 800,
+              color: '#002D5C',
+              textAlign: 'left',
+              lineHeight: 1.15,
+              letterSpacing: '-0.035em',
+              fontSize: 'clamp(1.85rem, 1.15rem + 2vw, 2.75rem)',
+              textWrap: 'balance',
+              mb: { xs: 4, md: 5 },
             }}
           >
-            <Box>
-
-              {/* Main heading */}
-              <Typography
-                component="h2"
-                id="cyber-threats-title"
-                sx={{
-                  fontWeight: 800,
-                  color: '#082D50',
-                  lineHeight: 1.2,
-                  letterSpacing: '-0.035em',
-                  fontSize: 'clamp(1.7rem, 1.2rem + 1.8vw, 2.5rem)',
-                }}
-              >
-                Cyber Threats We Help Prevent
-              </Typography>
-            </Box>
-
-            {/* Threat statistics */}
-            <Box
-              sx={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 2.5,
-                flexShrink: 0,
-                pb: { sm: 0.5 },
-              }}
-            >
-              <Box>
-                <Typography
-                  sx={{
-                    fontSize: '1.45rem',
-                    fontWeight: 800,
-                    color: '#082D50',
-                    lineHeight: 1,
-                  }}
-                >
-                  {String(threats.length).padStart(2, '0')}
-                </Typography>
-
-                <Typography
-                  sx={{
-                    mt: 0.65,
-                    fontSize: '0.72rem',
-                    fontWeight: 600,
-                    color: '#76869A',
-                  }}
-                >
-                  Categories
-                </Typography>
-              </Box>
-
-              <Box
-                sx={{
-                  width: '1px',
-                  height: 36,
-                  backgroundColor: '#D9E2EC',
-                }}
-              />
-
-              <Box>
-                <Typography
-                  sx={{
-                    fontSize: '1.45rem',
-                    fontWeight: 800,
-                    color: '#082D50',
-                    lineHeight: 1,
-                  }}
-                >
-                  {String(totalThreats).padStart(2, '0')}
-                </Typography>
-
-                <Typography
-                  sx={{
-                    mt: 0.65,
-                    fontSize: '0.72rem',
-                    fontWeight: 600,
-                    color: '#76869A',
-                  }}
-                >
-                  Threats covered
-                </Typography>
-              </Box>
-            </Box>
-          </Box>
+            Cyber Threats We Help Prevent
+          </Typography>
 
           {/* Threat category grid */}
           <Box
@@ -316,11 +238,12 @@ export default function CyberThreatsSection() {
                         component="h3"
                         sx={{
                           fontSize: {
-                            xs: '0.98rem',
-                            md: '1.02rem',
+                            xs: '0.95rem',
+                            sm: '1rem',
+                            md: '1.05rem',
                           },
-                          fontWeight: 750,
-                          color: '#102F50',
+                          fontWeight: 800,
+                          color: '#002D5C',
                           lineHeight: 1.35,
                           letterSpacing: '-0.02em',
                           minWidth: 0,
@@ -335,7 +258,7 @@ export default function CyberThreatsSection() {
                       aria-hidden="true"
                       sx={{
                         flexShrink: 0,
-                        fontSize: '0.78rem',
+                        fontSize: '0.75rem',
                         fontWeight: 800,
                         color: '#A1B5C9',
                         letterSpacing: '0.04em',
@@ -358,7 +281,7 @@ export default function CyberThreatsSection() {
                   >
                     <Typography
                       sx={{
-                        fontSize: '0.67rem',
+                        fontSize: '0.75rem',
                         fontWeight: 800,
                         letterSpacing: '0.09em',
                         color: '#8999AB',
@@ -375,8 +298,8 @@ export default function CyberThreatsSection() {
                         borderRadius: '6px',
                         backgroundColor: '#EDF4FB',
                         color: '#1557A0',
-                        fontSize: '0.7rem',
-                        fontWeight: 750,
+                        fontSize: '0.75rem',
+                        fontWeight: 800,
                       }}
                     >
                       {String(threat.items.length).padStart(2, '0')}
@@ -409,7 +332,7 @@ export default function CyberThreatsSection() {
                         key={item}
                         sx={{
                           display: 'grid',
-                          gridTemplateColumns: '22px minmax(0, 1fr)',
+                          gridTemplateColumns: '24px minmax(0, 1fr)',
                           alignItems: 'start',
                           gap: 0.75,
 
@@ -436,8 +359,8 @@ export default function CyberThreatsSection() {
                           aria-hidden="true"
                           component="span"
                           sx={{
-                            pt: '2px',
-                            fontSize: '0.68rem',
+                            pt: '3px',
+                            fontSize: '0.75rem',
                             fontWeight: 800,
                             color: '#7D9DBE',
                             letterSpacing: '0.01em',
@@ -450,7 +373,7 @@ export default function CyberThreatsSection() {
                         <Typography
                           component="span"
                           sx={{
-                            fontSize: '0.84rem',
+                            fontSize: '0.95rem',
                             fontWeight: 500,
                             color: '#45566B',
                             lineHeight: 1.5,

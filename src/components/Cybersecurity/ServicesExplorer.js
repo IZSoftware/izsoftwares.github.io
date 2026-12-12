@@ -181,11 +181,10 @@ export default function ServicesExplorer({ services = DEFAULT_SERVICES }) {
               color: '#002d5c',
               textAlign: 'left',
               lineHeight: 1.15,
-              letterSpacing: '-0.015em',
-              fontSize: 'clamp(1.75rem, 1.2rem + 2vw, 2.75rem)',
-              maxWidth: 820,
+              letterSpacing: '-0.035em',
+              fontSize: 'clamp(1.85rem, 1.15rem + 2vw, 2.75rem)',
               textWrap: 'balance',
-              mb: { xs: 4, md: 6 },
+              mb: { xs: 4, md: 5 },
             }}
           >
             Explore the Full Range of Our Cybersecurity Services
@@ -325,7 +324,7 @@ export default function ServicesExplorer({ services = DEFAULT_SERVICES }) {
                     <Box
                       component="span"
                       sx={{
-                        fontSize: '0.98rem',
+                        fontSize: '1rem',
                         lineHeight: 1.3,
                         fontWeight: isActive ? 700 : 600,
                       }}
@@ -391,7 +390,7 @@ export default function ServicesExplorer({ services = DEFAULT_SERVICES }) {
                 variant="body1"
                 sx={{
                   color: '#4a5568',
-                  fontSize: '1.02rem',
+                  fontSize: '1rem',
                   lineHeight: 1.8,
                   maxWidth: 680, // < 80 characters per line
                   mb: 4,
@@ -425,7 +424,7 @@ export default function ServicesExplorer({ services = DEFAULT_SERVICES }) {
                       borderBottom: '1px solid #e3ecf6',
                       color: '#12294a',
                       fontWeight: 600,
-                      fontSize: '0.98rem',
+                      fontSize: '0.95rem',
                       lineHeight: 1.4,
                     }}
                   >
